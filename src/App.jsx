@@ -11,6 +11,9 @@ import TasksView from './components/TasksView';
 import Studio from './components/Studio';
 import Vault from './components/Vault';
 
+// Slight rotation per nav item for the scrapbook feel
+const NAV_ROTATIONS = ['-2deg', '1deg', '-1deg', '1.5deg'];
+
 function useSession() {
   const [session, setSession] = useState(undefined);
   useEffect(() => {
@@ -45,60 +48,96 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="top-nav">
-        <div className="nav-logo">PaperKeep</div>
-        <nav className="nav-tabs">
-          {TABS.map((t) => (
+
+      {/* ── Fixed left sidebar ── */}
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <p className="sidebar-brand-title">Creator Space</p>
+          <p className="sidebar-brand-vol">Vol. 2025</p>
+        </div>
+
+        <nav className="sidebar-nav">
+          {TABS.map((t, i) => (
             <button
               key={t.id}
-              className={`nav-tab${tab === t.id ? ' active' : ''}`}
+              className={`sidebar-item${tab === t.id ? ' active' : ''}`}
+              style={{ transform: tab === t.id ? 'rotate(-2deg)' : `rotate(${NAV_ROTATIONS[i]})` }}
               onClick={() => setTab(t.id)}
             >
-              <span className="material-symbols-outlined nav-icon">{t.icon}</span>
-              <span className="nav-label">{t.label}</span>
+              <span className="material-symbols-outlined">{t.icon}</span>
+              <span className="sidebar-item-label">{t.label}</span>
             </button>
           ))}
         </nav>
-        <button className="btn-ghost sign-out" onClick={() => supabase.auth.signOut()}>
-          Sign out
+
+        <div className="sidebar-footer">
+          <button className="sidebar-signout" onClick={() => supabase.auth.signOut()}>
+            <span className="material-symbols-outlined">logout</span> Sign out
+          </button>
+        </div>
+      </aside>
+
+      {/* ── Right panel ── */}
+      <div className="main-area">
+
+        {/* Top bar */}
+        <header className="top-bar">
+          <h1 className="top-logo">PaperKeep</h1>
+          <Board profile={profile} level={level} xpInLevel={xpInLevel} />
+        </header>
+
+        {/* Content */}
+        <main className="main-content">
+          {tab === 'notes' && (
+            <NotesView
+              userId={userId}
+              notes={notes}
+              trashedNotes={trashedNotes}
+              onAdd={handleAddNote}
+              onUpdate={updateNote}
+              onDelete={deleteNote}
+              onRestore={restoreNote}
+              onPermanentDelete={permanentlyDelete}
+              onReorder={reorderNotes}
+            />
+          )}
+          {tab === 'tasks' && (
+            <TasksView
+              tasks={tasks}
+              onAdd={addTask}
+              onToggle={handleToggleTask}
+              onDelete={deleteTask}
+            />
+          )}
+          {tab === 'studio' && (
+            <Studio userId={userId} onAddNote={handleAddNote} />
+          )}
+          {tab === 'vault' && (
+            <Vault notes={notes} />
+          )}
+        </main>
+      </div>
+
+      {/* FAB — AI Studio shortcut */}
+      {tab !== 'studio' && (
+        <button className="fab" onClick={() => setTab('studio')} title="Open AI Studio">
+          <span className="material-symbols-outlined">auto_awesome</span>
         </button>
-      </header>
+      )}
 
-      <Board profile={profile} level={level} xpInLevel={xpInLevel} />
-
-      <main className="main-content">
-        {tab === 'notes' && (
-          <NotesView
-            userId={userId}
-            notes={notes}
-            trashedNotes={trashedNotes}
-            onAdd={handleAddNote}
-            onUpdate={updateNote}
-            onDelete={deleteNote}
-            onRestore={restoreNote}
-            onPermanentDelete={permanentlyDelete}
-            onReorder={reorderNotes}
-          />
-        )}
-        {tab === 'tasks' && (
-          <TasksView
-            tasks={tasks}
-            onAdd={addTask}
-            onToggle={handleToggleTask}
-            onDelete={deleteTask}
-          />
-        )}
-        {tab === 'studio' && (
-          <Studio userId={userId} onAddNote={handleAddNote} />
-        )}
-        {tab === 'vault' && (
-          <Vault notes={notes} />
-        )}
-      </main>
-
-      <button className="fab" onClick={() => setTab('studio')} title="Open AI Studio">
-        <span className="material-symbols-outlined">auto_awesome</span>
-      </button>
+      {/* ── Mobile bottom nav ── */}
+      <nav className="mobile-bottom-nav">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            className={`mobile-nav-item${tab === t.id ? ' active' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            <span className="material-symbols-outlined">{t.icon}</span>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

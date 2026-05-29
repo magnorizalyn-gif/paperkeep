@@ -138,7 +138,7 @@ function AddNoteForm({ userId, onAdd, onClose }) {
 }
 
 /* ── Sortable wrapper ── */
-function SortableNoteCard({ note, ...props }) {
+function SortableNoteCard({ note, cardIndex, ...props }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: note.id });
   return (
     <div
@@ -150,7 +150,7 @@ function SortableNoteCard({ note, ...props }) {
         position: 'relative',
       }}
     >
-      <NoteCard note={note} dragListeners={listeners} dragAttributes={attributes} {...props} />
+      <NoteCard note={note} cardIndex={cardIndex} dragListeners={listeners} dragAttributes={attributes} {...props} />
     </div>
   );
 }
@@ -286,10 +286,11 @@ export default function NotesView({ userId, notes, trashedNotes, onAdd, onUpdate
                   <p>No notes yet. Add your first one!</p>
                 </div>
               ) : (
-                filtered.map((note) => (
+                filtered.map((note, i) => (
                   <SortableNoteCard
                     key={note.id}
                     note={note}
+                    cardIndex={i}
                     onUpdate={onUpdate}
                     onDelete={onDelete}
                     onDuplicate={handleDuplicate}

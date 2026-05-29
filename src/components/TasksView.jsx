@@ -1,9 +1,20 @@
 import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 
+const WASHI_POSITIONS = ['left-4', 'left-12', 'left-24', 'right-8', 'right-16'];
+const WASHI_COLORS = [
+  'var(--secondary-container)',
+  'var(--tertiary-fixed)',
+  'var(--primary-fixed)',
+  'var(--secondary-container)',
+  'var(--tertiary-fixed-dim)',
+];
+const STICKER_ICONS = ['⭐', '🎉', '✨', '🌟', '💫', '🏆'];
+
 export default function TasksView({ tasks, onAdd, onToggle, onDelete }) {
   const [text, setText] = useState('');
   const [adding, setAdding] = useState(false);
+  const [recentlyDone, setRecentlyDone] = useState(new Set());
 
   const done = tasks.filter((t) => t.done).length;
   const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
@@ -18,17 +29,28 @@ export default function TasksView({ tasks, onAdd, onToggle, onDelete }) {
     setAdding(false);
   }
 
+  async function handleToggle(id) {
+    const wasDone = tasks.find((t) => t.id === id)?.done;
+    await onToggle(id);
+    if (!wasDone) {
+      setRecentlyDone((s) => new Set(s).add(id));
+      setTimeout(() => setRecentlyDone((s) => { const n = new Set(s); n.delete(id); return n; }), 2000);
+    }
+  }
+
   return (
     <div className="tasks-view">
-      <div className="tasks-header">
-        <div>
+      {/* Ribbon banner */}
+      <div className="tasks-ribbon">
+        <div className="tasks-ribbon-content">
           <h2 className="tasks-date">{today}</h2>
-          <p className="tasks-subtitle">
-            {done}/{tasks.length} tasks complete
-            {tasks.length > 0 && pct === 100 && ' 🎉'}
-          </p>
+          <div className="tasks-ribbon-meta">
+            <p className="tasks-subtitle">
+              {done}/{tasks.length} quests complete {pct === 100 && tasks.length > 0 ? '🎉' : ''}
+            </p>
+            <span className="tasks-progress-badge">{pct}%</span>
+          </div>
         </div>
-        <div className="tasks-progress-badge">{pct}%</div>
       </div>
 
       <div className="progress-track">
@@ -40,7 +62,7 @@ export default function TasksView({ tasks, onAdd, onToggle, onDelete }) {
           className="form-input"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Add a task for today…"
+          placeholder="Add a quest for today…"
         />
         <button type="submit" className="btn-primary" disabled={adding || !text.trim()}>
           <Plus size={16} />
@@ -51,18 +73,41 @@ export default function TasksView({ tasks, onAdd, onToggle, onDelete }) {
         {tasks.length === 0 && (
           <li className="empty-state">
             <span className="empty-icon">🌱</span>
-            <p>No tasks yet. What do you want to achieve today?</p>
+            <p>No quests yet. What will you achieve today?</p>
           </li>
         )}
-        {tasks.map((task) => (
+        {tasks.map((task, i) => (
           <li key={task.id} className={`task-item${task.done ? ' done' : ''}`}>
-            <button className={`task-check${task.done ? ' checked' : ''}`} onClick={() => onToggle(task.id)}>
-              {task.done && '✓'}
-            </button>
-            <span className="task-text">{task.text}</span>
-            <button className="icon-btn danger task-del" onClick={() => onDelete(task.id)}>
-              <Trash2 size={14} />
-            </button>
+            {/* Washi tape accent */}
+            <div
+              className={`task-washi ${WASHI_POSITIONS[i % WASHI_POSITIONS.length]}`}
+              style={{
+                backgroundColor: WASHI_COLORS[i % WASHI_COLORS.length],
+                transform: `rotate(${i % 2 === 0 ? '-8deg' : '8deg'})`,
+              }}
+            />
+            <div className="task-item-inner">
+              <button
+                className={`task-check${task.done ? ' checked' : ''}`}
+                onClick={() => handleToggle(task.id)}
+              >
+                {task.done && '✓'}
+              </button>
+              <div className="task-info">
+                <span className="task-text">{task.text}</span>
+              </div>
+              <button className="icon-btn danger task-del" onClick={() => onDelete(task.id)}>
+                <Trash2 size={14} />
+              </button>
+            </div>
+            {/* Sticker unlock when completed */}
+            {recentlyDone.has(task.id) && (
+              <div className="task-sticker">
+                <span style={{ fontSize: '22px' }}>
+                  {STICKER_ICONS[i % STICKER_ICONS.length]}
+                </span>
+              </div>
+            )}
           </li>
         ))}
       </ul>

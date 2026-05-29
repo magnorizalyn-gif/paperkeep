@@ -2,6 +2,16 @@ import { useState } from 'react';
 import { Trash2, Pin, PinOff, ChevronDown, ChevronUp, Copy, GripVertical, Pencil } from 'lucide-react';
 import { CATEGORIES, PAPER_TINTS } from '../data/constants';
 
+// Washi tape colors cycling across cards
+const WASHI_COLORS = [
+  '#b19cd9', // lavender
+  '#8ff6d0', // mint
+  '#edbca6', // peach
+  '#d2bcfb', // light purple
+  '#73d9b5', // teal
+  '#ffdbcc', // cream peach
+];
+
 function CategoryChip({ category }) {
   const cat = CATEGORIES.find((c) => c.id === category) || CATEGORIES[CATEGORIES.length - 1];
   return (
@@ -65,10 +75,11 @@ function ChartBody({ chart }) {
   );
 }
 
-export default function NoteCard({ note, onUpdate, onDelete, onDuplicate, onEdit, dragListeners, dragAttributes }) {
+export default function NoteCard({ note, onUpdate, onDelete, onDuplicate, onEdit, dragListeners, dragAttributes, cardIndex = 0 }) {
   const [collapsed, setCollapsed] = useState(false);
   const tint = note.tint || PAPER_TINTS[0];
   const rotate = note.rotate || 0;
+  const washiColor = WASHI_COLORS[cardIndex % WASHI_COLORS.length];
 
   function toggleCheckItem(idx) {
     const items = (note.items || []).map((it, i) =>
@@ -131,7 +142,7 @@ export default function NoteCard({ note, onUpdate, onDelete, onDuplicate, onEdit
         </div>
       )}
 
-      <div className="note-washi" />
+      <div className="note-washi" style={{ backgroundColor: washiColor }} />
     </div>
   );
 }
