@@ -6,6 +6,7 @@ import { useProfile } from './hooks/useProfile';
 import { TABS } from './data/constants';
 import SignIn from './components/SignIn';
 import Board from './components/Board';
+import SidebarProfile from './components/SidebarProfile';
 import NotesView from './components/NotesView';
 import TasksView from './components/TasksView';
 import Studio from './components/Studio';
@@ -31,7 +32,7 @@ export default function App() {
 
   const { notes, trashedNotes, addNote, updateNote, deleteNote, restoreNote, permanentlyDelete, reorderNotes } = useNotes(userId);
   const { tasks, addTask, toggleTask, deleteTask } = useTasks(userId);
-  const { profile, level, xpInLevel, awardNoteXP, awardTaskXP } = useProfile(userId);
+  const { profile, level, xpInLevel, awardNoteXP, awardTaskXP, updateProfile } = useProfile(userId);
 
   if (session === undefined) return <div className="splash">Loading…</div>;
   if (!session) return <SignIn />;
@@ -51,10 +52,11 @@ export default function App() {
 
       {/* ── Fixed left sidebar ── */}
       <aside className="sidebar">
-        <div className="sidebar-brand">
-          <p className="sidebar-brand-title">Creator Space</p>
-          <p className="sidebar-brand-vol">Vol. 2025</p>
-        </div>
+        <SidebarProfile
+          profile={profile}
+          userId={userId}
+          onUpdate={updateProfile}
+        />
 
         <nav className="sidebar-nav">
           {TABS.map((t, i) => (
