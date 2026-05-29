@@ -226,7 +226,8 @@ export default function NotesView({ userId, notes, trashedNotes, onAdd, onUpdate
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
   );
 
-  const filtered = filter === 'all' ? notes : notes.filter((n) => n.category === filter);
+  const hasContent = (n) => n.title?.trim() || n.body?.trim() || (n.items?.length > 0) || n.table || n.chart || n.image_url;
+  const filtered = (filter === 'all' ? notes : notes.filter((n) => n.category === filter)).filter(hasContent);
   const activeNote = notes.find((n) => n.id === activeId);
 
   function handleDuplicate(note) {

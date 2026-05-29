@@ -470,6 +470,7 @@ select.form-input {
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 24px;
   align-items: start;
+  grid-auto-flow: dense;
 }
 
 /* ─── Note Card — Scrapbook style ─── */
