@@ -584,6 +584,22 @@ select.form-input {
 .chart-fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); border-radius: 99px; }
 .chart-value { font-size: 11px; width: 30px; text-align: right; color: var(--on-surface-variant); }
 
+/* ─── Empty note card ─── */
+.note-card-empty {
+  background: var(--surface-low) !important;
+  border: 1.5px dashed var(--outline-variant) !important;
+  box-shadow: none !important;
+  padding: 10px 14px !important;
+  transform: none !important;
+  opacity: 0.6;
+  min-height: unset !important;
+}
+.note-card-empty-label {
+  font-family: var(--font-hand);
+  font-size: 13px;
+  color: var(--outline);
+}
+
 /* ─── Drag handle ─── */
 .drag-handle { cursor: grab; color: var(--outline-variant); opacity: 0; transition: opacity 0.15s; }
 .drag-handle:active { cursor: grabbing; }

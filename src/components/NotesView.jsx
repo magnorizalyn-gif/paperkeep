@@ -40,6 +40,15 @@ function AddNoteForm({ userId, onAdd, onClose }) {
   async function handleAdd() {
     setSaving(true);
     setUploadError('');
+
+    // Require at least a title or content
+    const hasContent = title.trim() || body.trim() || checklistText.trim() || photoFile;
+    if (!hasContent) {
+      setUploadError('Add a title or some content before saving.');
+      setSaving(false);
+      return;
+    }
+
     let image_url = null;
     if (photoFile) {
       try {
@@ -50,8 +59,8 @@ function AddNoteForm({ userId, onAdd, onClose }) {
         return;
       }
     }
-    const base = { type, title, category, tint, sticker, image_url, rotate: (Math.random() * 2 - 1).toFixed(1) };
-    if (type === 'text') Object.assign(base, { body });
+    const base = { type, title: title.trim(), category, tint, sticker, image_url, rotate: (Math.random() * 2 - 1).toFixed(1) };
+    if (type === 'text') Object.assign(base, { body: body.trim() });
     if (type === 'checklist') {
       const items = checklistText.split('\n').filter(Boolean).map((t) => ({ text: t.trim(), done: false }));
       Object.assign(base, { items });

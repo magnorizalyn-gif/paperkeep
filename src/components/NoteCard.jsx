@@ -81,11 +81,27 @@ export default function NoteCard({ note, onUpdate, onDelete, onDuplicate, onEdit
   const rotate = note.rotate || 0;
   const washiColor = WASHI_COLORS[cardIndex % WASHI_COLORS.length];
 
+  const hasContent = note.title || note.body || (note.items?.length > 0) || note.table || note.chart || note.image_url;
+
   function toggleCheckItem(idx) {
     const items = (note.items || []).map((it, i) =>
       i === idx ? { ...it, done: !it.done } : it
     );
     onUpdate(note.id, { items });
+  }
+
+  // Empty note — render a tiny dismissible card so it doesn't leave a big blank space
+  if (!hasContent) {
+    return (
+      <div className="note-card note-card-empty">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span className="note-card-empty-label">Empty note</span>
+          <button className="icon-btn danger" onClick={() => onDelete(note.id)} title="Delete">
+            <Trash2 size={13} />
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
