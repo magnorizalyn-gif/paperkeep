@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Trash2, Pin, PinOff, ChevronDown, ChevronUp, Copy, GripVertical, Pencil } from 'lucide-react';
 import { CATEGORIES, PAPER_TINTS } from '../data/constants';
+import { noteHasContent } from './NotesView';
 
 // Washi tape colors cycling across cards
 const WASHI_COLORS = [
@@ -81,7 +82,7 @@ export default function NoteCard({ note, onUpdate, onDelete, onDuplicate, onEdit
   const rotate = note.rotate || 0;
   const washiColor = WASHI_COLORS[cardIndex % WASHI_COLORS.length];
 
-  const hasContent = note.title?.trim() || note.body?.trim() || (note.items?.length > 0) || note.table || note.chart || note.image_url;
+  const hasContent = noteHasContent(note);
 
   function toggleCheckItem(idx) {
     const items = (note.items || []).map((it, i) =>

@@ -15,6 +15,9 @@ import Modal from './ui/Modal';
 import { CATEGORIES, PAPER_TINTS, STICKERS } from '../data/constants';
 import { uploadNoteImage } from '../lib/storage';
 
+export const noteHasContent = (n) =>
+  n.title?.trim() || n.body?.trim() || (n.items?.length > 0) || n.table || n.chart || n.image_url;
+
 /* ── Add Note Form ── */
 function AddNoteForm({ userId, onAdd, onClose }) {
   const [type, setType] = useState('text');
@@ -226,8 +229,7 @@ export default function NotesView({ userId, notes, trashedNotes, onAdd, onUpdate
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
   );
 
-  const hasContent = (n) => n.title?.trim() || n.body?.trim() || (n.items?.length > 0) || n.table || n.chart || n.image_url;
-  const filtered = (filter === 'all' ? notes : notes.filter((n) => n.category === filter)).filter(hasContent);
+  const filtered = (filter === 'all' ? notes : notes.filter((n) => n.category === filter)).filter(noteHasContent);
   const activeNote = notes.find((n) => n.id === activeId);
 
   function handleDuplicate(note) {

@@ -746,7 +746,7 @@ select.form-input {
   font-family: var(--font-hand); font-size: 16px; border-left: 4px solid var(--secondary);
 }
 .studio-status.error { background: #ffdad6; border-color: var(--error); }
-.studio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.studio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; grid-auto-flow: dense; align-items: start; }
 .studio-card {
   display: flex; flex-direction: column; gap: 12px; padding: 20px;
   background: white; border-radius: 6px 12px 8px 14px / 10px 8px 14px 6px;
@@ -862,7 +862,7 @@ select.form-input {
 .vault-groups { display: flex; flex-direction: column; gap: 32px; }
 .vault-period { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--on-surface); border-bottom: 2px dashed var(--outline-variant); padding-bottom: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
 .vault-period-count { font-family: var(--font-hand); font-size: 15px; font-weight: 400; color: var(--on-surface-variant); background: var(--surface-highest); border-radius: 99px; padding: 1px 10px; }
-.vault-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.vault-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; grid-auto-flow: dense; align-items: start; }
 .vault-card { padding: 16px; background: white; border: 1.5px solid var(--outline-variant); border-radius: 4px 10px 6px 12px / 8px 6px 12px 4px; box-shadow: 3px 3px 0 rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 8px; }
 .vault-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .vault-card-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--on-surface); flex: 1; }
