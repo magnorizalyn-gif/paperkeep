@@ -115,7 +115,7 @@ export default function App() {
             <Studio userId={userId} onAddNote={handleAddNote} />
           )}
           {tab === 'vault' && (
-            <Vault notes={notes} />
+            <Vault notes={notes} userId={userId} />
           )}
         </main>
       </div>

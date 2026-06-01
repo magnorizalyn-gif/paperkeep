@@ -852,6 +852,10 @@ select.form-input {
 
 /* ─── Vault ─── */
 .vault-view { display: flex; flex-direction: column; gap: 24px; }
+.vault-content-tabs { display: flex; gap: 8px; border-bottom: 2px dashed var(--outline-variant); padding-bottom: 4px; }
+.vault-content-tab { padding: 7px 22px; border-radius: 99px; font-family: var(--font-hand); font-size: 17px; border: 1.5px solid var(--outline-variant); color: var(--on-surface-variant); transition: all 0.15s; }
+.vault-content-tab:hover { border-color: var(--secondary); color: var(--secondary); }
+.vault-content-tab.active { background: var(--secondary); color: var(--on-secondary); border-color: var(--secondary); box-shadow: 2px 2px 0 rgba(0,0,0,0.1); }
 .vault-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
 .vault-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--primary); }
 .vault-sub { font-family: var(--font-hand); font-size: 17px; color: var(--secondary); margin-top: 2px; }
