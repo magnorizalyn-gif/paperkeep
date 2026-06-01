@@ -924,125 +924,183 @@ select.form-input {
   max-width: 500px;
 }
 
-.quote-notebook {
-  width: 100%;
-  border-radius: 3px 6px 5px 3px / 6px 3px 3px 5px;
-  box-shadow: 6px 6px 24px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.1);
-  display: flex;
-  min-height: 400px;
+/* ── Shared scene wrapper ── */
+.quote-scene {
+  width: 360px;
+  max-width: 100%;
   position: relative;
+}
+
+/* ── Shared card base ── */
+.qc-card {
+  position: relative;
+  width: 360px;
+  min-height: 600px;
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.13);
 }
 
-.quote-washi {
+/* ── Sticker overlay (shared) ── */
+.qc-sticker-overlay {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 8px;
-  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 22;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ══ KAWAII DOODLE card ══ */
+.qc-kawaii {
+  background: #fffaf8;
+}
+.qc-lined-bg {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent, transparent 31px, #f7c5d0 32px);
+  background-color: #fffaf8;
+}
+.qc-blue-blob {
+  position: absolute;
   opacity: 0.65;
-  background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.35) 5px, rgba(255,255,255,0.35) 10px);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  background: #d6eaf8;
 }
-
-.quote-spine {
-  width: 38px;
-  flex-shrink: 0;
-  background: rgba(0,0,0,0.025);
-  border-right: 2.5px solid;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  padding: 24px 0;
-}
-
-.quote-ring {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 3px solid;
-  background: white;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-  flex-shrink: 0;
-}
-
-.quote-page {
-  flex: 1;
-  padding: 16px 20px 20px 18px;
+.qc-blue-blob-tr { top: 40px; right: 30px; width: 130px; height: 100px; }
+.qc-blue-blob-bl { bottom: 80px; left: 10px; width: 110px; height: 90px; border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; opacity: 0.55; }
+.qc-doodles { position: absolute; inset: 0; pointer-events: none; }
+.qc-content {
   position: relative;
+  z-index: 10;
+  padding: 80px 36px;
   display: flex;
   flex-direction: column;
-}
-
-.q-doodles-row {
-  display: flex;
-  gap: 6px;
   align-items: center;
-  height: 28px;
-  margin-bottom: 2px;
+  justify-content: center;
+  min-height: 600px;
+  text-align: center;
 }
-.q-doodles-right { justify-content: flex-end; margin-top: 8px; margin-bottom: 0; }
-.q-doodle { display: inline-block; user-select: none; line-height: 1; }
+.qc-quote-mark {
+  font-size: 80px;
+  line-height: 0.6;
+  color: #f4a7b9;
+  font-family: 'Dancing Script', cursive;
+  margin-bottom: 8px;
+  user-select: none;
+}
 
-.q-sticker {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 3px solid;
+/* ══ KAWAII CHARACTER card ══ */
+.qc-character {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+}
+.qc-top-art {
+  position: relative;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.14), inset 0 0 0 2px rgba(255,255,255,0.7);
-  z-index: 3;
-  line-height: 1;
+  flex-shrink: 0;
 }
-
-.q-body {
+.qc-bottom-lines {
   flex: 1;
+  background: white;
+  position: relative;
+  padding: 30px 36px 50px;
   display: flex;
   flex-direction: column;
-  padding: 4px 0;
-  z-index: 1;
+  align-items: center;
+  justify-content: center;
+}
+.qc-bottom-lines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent, transparent 35px, rgba(0,0,0,0.07) 36px);
 }
 
-.q-mark {
-  font-family: Georgia, serif;
-  font-size: 54px;
-  line-height: 0.55;
-  opacity: 0.28;
-  user-select: none;
+/* ══ VINTAGE SCRAPBOOK card ══ */
+.qc-vintage {
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c8b89a;
 }
-.q-mark-r { text-align: right; line-height: 1.4; }
+.qc-handwriting-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='10' y='20' font-family='serif' font-size='8' fill='%23a09070' opacity='0.5' transform='rotate(-5 100 100)'%3Ecaro amore mio ti scrivo%3C/text%3E%3Ctext x='5' y='38' font-family='serif' font-size='7' fill='%23a09070' opacity='0.4'%3Equesta lettera con il cuore%3C/text%3E%3Ctext x='15' y='55' font-family='serif' font-size='8' fill='%23a09070' opacity='0.5'%3Epensando sempre a te%3C/text%3E%3Ctext x='0' y='72' font-family='serif' font-size='7' fill='%23a09070' opacity='0.4' transform='rotate(2 100 100)'%3Econ amore sincero e vero%3C/text%3E%3Ctext x='12' y='90' font-family='serif' font-size='8' fill='%23a09070' opacity='0.5'%3Emi manchi tanto ogni giorno%3C/text%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+.qc-torn-paper {
+  position: relative;
+  z-index: 5;
+  width: 280px;
+  min-height: 420px;
+  background: #f5f0e8;
+  margin: 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  clip-path: polygon(
+    0% 2%, 3% 0%, 6% 1.5%, 9% 0%, 12% 2%, 15% 0.5%, 18% 1%, 21% 0%,
+    24% 1.5%, 27% 0%, 30% 2%, 33% 0.5%, 36% 1%, 40% 0%, 43% 2%, 47% 0.5%,
+    50% 1%, 53% 0%, 57% 2%, 61% 0.5%, 65% 1%, 69% 0%, 73% 2%, 77% 0.5%,
+    82% 1%, 86% 0%, 90% 2%, 94% 0.5%, 97% 1%, 100% 0%,
+    99% 5%, 100% 12%, 99% 18%, 100% 25%, 99% 32%, 100% 40%,
+    99% 48%, 100% 55%, 99% 62%, 100% 70%, 99% 77%, 100% 85%,
+    99% 92%, 100% 100%,
+    97% 98%, 94% 100%, 90% 98.5%, 87% 100%, 83% 98%, 79% 100%,
+    75% 98.5%, 70% 100%, 66% 98%, 62% 100%, 57% 98.5%, 52% 100%,
+    48% 98%, 43% 100%, 39% 98.5%, 34% 100%, 29% 98%, 24% 100%,
+    19% 98.5%, 14% 100%, 9% 98%, 4% 100%, 0% 98%,
+    1% 92%, 0% 85%, 1% 77%, 0% 70%, 1% 62%, 0% 55%,
+    1% 48%, 0% 40%, 1% 32%, 0% 25%, 1% 18%, 0% 12%, 1% 5%
+  );
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.15), -2px -2px 10px rgba(0,0,0,0.05);
+}
 
-.q-text {
+/* ── Shared quote text inside cards ── */
+.qc-quote-text {
   font-family: 'Gaegu', cursive;
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.75;
-  color: #2a2a2a;
+  color: #5a5a7a;
   text-align: center;
-  padding: 10px 16px;
+  position: relative;
+  z-index: 2;
 }
-
-.q-author {
+.qc-vintage .qc-quote-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #5a4a3a;
+  line-height: 1.8;
+}
+.qc-quote-author {
+  margin-top: 16px;
   font-family: 'Gaegu', cursive;
+  font-size: 14px;
+  color: #f4a7b9;
+  letter-spacing: 0.05em;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.qc-vintage .qc-quote-author {
+  font-family: 'Caveat', cursive;
   font-size: 15px;
-  text-align: right;
-  opacity: 0.7;
-  margin-top: 6px;
+  color: #9a7a6a;
+  letter-spacing: 0.03em;
 }
-
-.q-watermark {
-  font-family: 'Gaegu', cursive;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-align: center;
-  opacity: 0.4;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1.5px dashed currentColor;
-}
+.qc-character .qc-quote-text { color: #4a4a6a; }
+.qc-character .qc-quote-author { color: #6a6a8a; opacity: 0.75; }
 
 .quote-actions {
   display: flex;
