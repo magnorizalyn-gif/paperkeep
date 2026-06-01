@@ -11,6 +11,7 @@ import NotesView from './components/NotesView';
 import TasksView from './components/TasksView';
 import Studio from './components/Studio';
 import Vault from './components/Vault';
+import QuoteModal from './components/QuoteModal';
 
 // Slight rotation per nav item for the scrapbook feel
 const NAV_ROTATIONS = ['-2deg', '1deg', '-1deg', '1.5deg'];
@@ -71,6 +72,10 @@ export default function App() {
             </button>
           ))}
         </nav>
+
+        <div className="quote-btn-wrap">
+          <QuoteModal />
+        </div>
 
         <div className="sidebar-footer">
           <button className="sidebar-signout" onClick={() => supabase.auth.signOut()}>
