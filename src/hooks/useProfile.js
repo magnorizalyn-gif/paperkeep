@@ -30,8 +30,14 @@ export function useProfile(userId) {
   }
 
   const updateProfile = async (patch) => {
+    const prev = profile;
     setProfile((p) => ({ ...p, ...patch }));
-    await supabase.from('profiles').update(patch).eq('id', userId);
+    const { error } = await supabase.from('profiles').update(patch).eq('id', userId);
+    if (error) {
+      console.error('Profile update failed:', error.message);
+      setProfile(prev);
+      throw error;
+    }
   };
 
   const awardNoteXP = () => awardXP(XP_PER_NOTE);

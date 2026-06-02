@@ -3,14 +3,21 @@
 -- Run this in: Supabase Dashboard → SQL Editor → New query
 -- ================================================================
 
--- PROFILES: one row per user (gamification)
+-- PROFILES: one row per user (gamification + identity)
 create table profiles (
   id uuid primary key references auth.users on delete cascade,
+  display_name text,
+  avatar_url text,
   xp int not null default 0,
   streak_count int not null default 0,
   streak_last date,
   created_at timestamptz default now()
 );
+
+-- ── Migration: add display_name / avatar_url to an existing profiles table ──
+-- Run these two lines if the table already exists (skip on a fresh setup):
+-- alter table profiles add column if not exists display_name text;
+-- alter table profiles add column if not exists avatar_url text;
 
 -- NOTES
 create table notes (

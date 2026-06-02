@@ -14,6 +14,7 @@ export default function SidebarProfile({ profile, userId, onUpdate }) {
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(profile?.display_name || '');
   const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
   const fileRef = useRef();
 
   const displayName = profile?.display_name || 'Your Name';
@@ -23,11 +24,13 @@ export default function SidebarProfile({ profile, userId, onUpdate }) {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setError('');
     try {
       const url = await uploadAvatar(userId, file);
       await onUpdate({ avatar_url: url });
-    } catch {
-      // silently ignore — bucket may not be set up yet
+    } catch (err) {
+      setError('Photo save failed. Check storage bucket.');
+      console.error(err);
     }
     setUploading(false);
     if (fileRef.current) fileRef.current.value = '';
@@ -36,7 +39,12 @@ export default function SidebarProfile({ profile, userId, onUpdate }) {
   async function saveName() {
     const name = nameInput.trim();
     if (name && name !== profile?.display_name) {
-      await onUpdate({ display_name: name });
+      setError('');
+      try {
+        await onUpdate({ display_name: name });
+      } catch {
+        setError('Name save failed.');
+      }
     }
     setEditingName(false);
   }
@@ -83,6 +91,7 @@ export default function SidebarProfile({ profile, userId, onUpdate }) {
       )}
 
       <p className="sidebar-brand-vol">Vol. 2025</p>
+      {error && <p className="sidebar-profile-error">{error}</p>}
     </div>
   );
 }
